@@ -1,0 +1,166 @@
+﻿PROJECT STRUCTURE - BookDataProcessing
+═══════════════════════════════════════════════════════════════════════════════
+BookDataProcessing/                              [Project Root]
+│
+├─ 📄 README.md                                  [START HERE - Project overview]
+├─ 📄 DELIVERY_SUMMARY.md                        [What was delivered & how to use]
+├─ 📄 QUICK_START.md                             [⚡ 5-minute quick setup]
+├─ 📄 SETUP_GUIDE.md                             [📚 Comprehensive guide + troubleshooting]
+├─ 📄 EXAMPLES.md                                [📊 Input/output examples]
+├─ 📄 CONFIG.md                                  [🔧 Paths, configuration, commands]
+│
+├─ 🔧 pom.xml                                    [Maven build configuration]
+│   ├─ Jackson dependencies (JSON parsing)
+│   ├─ Java 21 compiler settings
+│   └─ Build plugins
+│
+├─ 🔧 BookDataProcessing.iml                     [IntelliJ project configuration]
+│
+├─ 📁 src/                                       [Java source code]
+│   ├─ Main.java                                 [Entry point - RUN THIS]
+│   └─ OpenLibraryDataProcessor.java            [Core processing logic]
+│
+├─ 📁 data/                                      [YOUR DATA - You create this folder]
+│   └─ ol_dump_editions_2026-04-30.txt          [55GB file - Place it here]
+│
+├─ 📁 output/                                    [OUTPUT - Auto-created]
+│   └─ books_clean.csv                          [Generated CSV file]
+│
+├─ 📁 target/                                    [Build artifacts - Auto-generated]
+│   ├─ classes/                                 [Compiled Java bytecode]
+│   └─ BookDataProcessing-1.0.0.jar             [Executable JAR file]
+│
+├─ 📁 .idea/                                     [IntelliJ cache - Auto-generated]
+│
+├─ 📁 .git/                                      [Git repository]
+│
+└─ 📄 .gitignore                                 [Git ignore rules]
+QUICK USAGE GUIDE
+═══════════════════════════════════════════════════════════════════════════════
+1. CREATE FOLDERS:
+   mkdir data
+   mkdir output
+2. PLACE YOUR FILE:
+   Copy ol_dump_editions_2026-04-30.txt to: data/
+3. OPEN IN INTELLIJ:
+   File → Open → Select BookDataProcessing folder
+4. REBUILD PROJECT:
+   Ctrl+Shift+F9
+5. RUN PROGRAM:
+   Open src/Main.java → Click green play button (▶) or Shift+F10
+6. WAIT FOR COMPLETION:
+   Watch progress updates every 100k records
+7. CHECK OUTPUT:
+   output/books_clean.csv (2-3GB CSV file)
+FILE DESCRIPTIONS
+═════════════════════════════════════════════════════════════════════════════════
+JAVA SOURCE CODE:
+─────────────────
+Main.java
+  • Entry point for the program
+  • Contains main() method
+  • Configure input/output file paths here
+  • ~23 lines, very simple
+OpenLibraryDataProcessor.java
+  • Core data processing logic
+  • Line-by-line file reading (memory efficient)
+  • JSON parsing with Jackson
+  • Data extraction & validation
+  • CSV writing with proper escaping
+  • Error handling
+  • Progress reporting
+  • ~151 lines, well-commented
+CONFIGURATION FILES:
+────────────────────
+pom.xml
+  • Maven project configuration
+  • Declares Jackson dependencies
+  • Java 21 compiler settings
+  • Build plugins
+BookDataProcessing.iml
+  • IntelliJ IDEA project configuration
+  • Module settings
+  • SDK configuration
+DOCUMENTATION:
+───────────────
+README.md
+  • Project overview
+  • Quick reference
+QUICK_START.md
+  • 5-minute quick setup for impatient people
+  • Best starting point if you're in a hurry
+SETUP_GUIDE.md
+  • Comprehensive step-by-step guide
+  • Dependencies setup explained
+  • How the program works (beginner explanation)
+  • Troubleshooting section with solutions
+EXAMPLES.md
+  • Input file format examples
+  • Output CSV examples
+  • Record transformation examples
+  • CSV escaping rules
+CONFIG.md
+  • File locations reference
+  • Path configuration
+  • Directory creation steps
+  • Maven commands
+  • IntelliJ configuration
+DELIVERY_SUMMARY.md
+  • What was delivered
+  • How to use it
+  • Technology stack
+  • FAQ answers
+DIRECTORIES:
+─────────────
+data/
+  • YOU create this folder manually
+  • Place the 55GB ol_dump_editions_2026-04-30.txt here
+  • Program reads from this location
+output/
+  • Program auto-creates this folder
+  • Contains the generated books_clean.csv
+  • ~2-3GB CSV file
+target/
+  • Maven auto-creates this folder
+  • Contains compiled Java classes
+  • Contains JAR files if you run mvn package
+.idea/
+  • IntelliJ auto-creates this folder
+  • Contains IDE cache and settings
+  • Safe to ignore
+.git/
+  • Git repository metadata
+  • Tracks version history
+MEMORY & PROCESSING MODEL
+═════════════════════════════════════════════════════════════════════════════════
+Traditional Approach (WRONG for 55GB):
+  File (55GB) → Load into RAM (Needs 55GB RAM) → Process → Save
+  ❌ Problem: Most computers have only 16GB RAM → CRASH!
+Our Approach (RIGHT for 55GB):
+  Open file → Read 1MB → Process 1MB → Save → Read next 1MB → Repeat
+  ✅ Benefits:
+     - Only uses ~1MB RAM at any time
+     - Works with 4GB RAM
+     - Works on slower disk drives
+     - Fault-tolerant (skip bad records, continue)
+PROGRESS TRACKING
+═════════════════════════════════════════════════════════════════════════════════
+The program prints progress like this:
+Progress: 100,000 lines | 25,345 written | 74,655 skipped
+Progress: 200,000 lines | 50,231 written | 149,769 skipped
+Progress: 300,000 lines | 75,123 written | 224,877 skipped
+...
+Progress: 1,000,000 lines | 285,342 written | 714,658 skipped
+...
+Progress: 33,111,111 lines | 8,845,632 written | 24,265,479 skipped
+Breakdown:
+• Lines: Total lines read from input file
+• Written: Valid records written to CSV
+• Skipped: Invalid records (missing title or ISBN)
+NEXT STEPS AFTER RUNNING
+═════════════════════════════════════════════════════════════════════════════════
+1. Get books_clean.csv (2-3GB)
+2. Import to PostgreSQL database
+3. Build Spring Boot backend API
+4. Create frontend for your bookstore
+═════════════════════════════════════════════════════════════════════════════════
